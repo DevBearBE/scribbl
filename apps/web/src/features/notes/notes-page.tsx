@@ -1,3 +1,9 @@
-import { Heading } from "@scribbl/ui";
+import { Button, Heading } from "@scribbl/ui";
+import { NotesTokens } from "./tokens";
 
-export const NotesPage = () => <Heading>All Notes</Heading>;
+export const NotesPage = () => (
+  <NotesTokens>
+    <Heading>All Notes</Heading>
+    <Button>New note</Button>
+  </NotesTokens>
+);

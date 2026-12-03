@@ -1,7 +1,7 @@
 import { tv } from "tailwind-variants";
 
 export const button = tv({
-  base: "px-12 h-11 inline-flex items-center justify-center gap-2 cursor-pointer rounded-lg transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0",
+  base: "inline-flex items-center justify-center gap-2 cursor-pointer rounded-lg transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0",
   variants: {
     variant: {
       primary:
@@ -14,10 +14,11 @@ export const button = tv({
         "bg-red-600 text-white font-bold hover:bg-red-700 hover:shadow-md",
     },
     size: {
-      default: "",
-      icon: "px-0 w-11",
+      default: "h-11 px-12",
+      compact: "h-8 px-4 text-sm",
+      fit: "h-11 px-3 w-fit gap-3",
+      icon: "px-0 size-11",
       "icon-sm": "px-0 size-8",
     },
   },
-  defaultVariants: { variant: "primary", size: "default" },
 });

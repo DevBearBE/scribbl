@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Sidebar } from "./sidebar";
+import { Sidebar } from "../features/nav/components/sidebar";
 
 export const BaseTemplate = ({
   children,

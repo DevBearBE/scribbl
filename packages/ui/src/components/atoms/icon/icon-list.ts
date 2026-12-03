@@ -1,8 +1,10 @@
 import {
+  ChatBubble,
   Eye,
   EyeClosed,
   FastArrowLeftSquare,
   FastArrowRightSquare,
+  HelpCircle,
   Lock,
   LogOut,
   Mail,
@@ -14,10 +16,12 @@ import {
 import type { ComponentProps, ComponentType } from "react";
 
 export const icons = {
+  chatBubble: ChatBubble,
   eye: Eye,
   eyeClosed: EyeClosed,
   fastArrowLeftSquare: FastArrowLeftSquare,
   fastArrowRightSquare: FastArrowRightSquare,
+  helpCircle: HelpCircle,
   lock: Lock,
   logOut: LogOut,
   mail: Mail,
