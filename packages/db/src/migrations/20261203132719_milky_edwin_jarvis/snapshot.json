@@ -1,0 +1,117 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "44f6ea87-558c-469f-80a5-b3f4f9e7f87d",
+  "prevIds": [
+    "5f3011f2-dee6-41d3-9798-52f233dca8a1"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "notes",
+        "created_at"
+      ],
+      "writes": [
+        "s|colprop|public.notes.created_at.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.notes",
+        "n|sch|public",
+        "n|col|public.notes.created_at"
+      ],
+      "sqlHash": "d753e37c2d304367"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "notes",
+        "updated_at"
+      ],
+      "writes": [
+        "s|colprop|public.notes.updated_at.notNull",
+        "s|colprop|public.notes.updated_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.notes",
+        "n|sch|public",
+        "n|col|public.notes.updated_at"
+      ],
+      "sqlHash": "1ea2c3c31082a4df"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "tags",
+        "created_at"
+      ],
+      "writes": [
+        "s|colprop|public.tags.created_at.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.tags",
+        "n|sch|public",
+        "n|col|public.tags.created_at"
+      ],
+      "sqlHash": "722a4ec7f75ecee1"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "tags",
+        "updated_at"
+      ],
+      "writes": [
+        "s|colprop|public.tags.updated_at.notNull",
+        "s|colprop|public.tags.updated_at.default"
+      ],
+      "reads": [
+        "n|tbl|public.tags",
+        "n|sch|public",
+        "n|col|public.tags.updated_at"
+      ],
+      "sqlHash": "178f0e4d380a4a7d"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"notes\",\"created_at\"]",
+      "set": {
+        "notNull": true
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"notes\",\"updated_at\"]",
+      "set": {
+        "notNull": true,
+        "default": "now()"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"tags\",\"created_at\"]",
+      "set": {
+        "notNull": true
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"tags\",\"updated_at\"]",
+      "set": {
+        "notNull": true,
+        "default": "now()"
+      }
+    }
+  ]
+}
