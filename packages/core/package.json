@@ -1,0 +1,9 @@
+{
+  "name": "@scribbl/core",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    "./contracts": "./src/contracts/index.ts",
+    "./utils": "./src/utils/index.ts"
+  }
+}

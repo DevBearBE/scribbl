@@ -11,9 +11,8 @@
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "catalog:",
+    "@scribbl/core": "workspace:*",
     "@scribbl/db": "workspace:*",
-    "@scribbl/types": "workspace:*",
-    "@scribbl/utils": "workspace:*",
     "better-auth": "catalog:",
     "nitro": "^3.0.261102-rc"
   },
