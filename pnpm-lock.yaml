@@ -186,8 +186,11 @@ catalogs:
       specifier: 19.x
       version: 19.3.1
     typescript:
-      specifier: ~7.0.2
+      specifier: 7.0.x
       version: 7.0.2
+    zod:
+      specifier: 4.x
+      version: 4.6.7
 
 importers:
 
@@ -303,6 +306,9 @@ importers:
       '@scribbl/db':
         specifier: workspace:*
         version: link:../db
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -320,7 +326,7 @@ importers:
         specifier: ^8.23.1
         version: 8.23.1
       zod:
-        specifier: ^4.6.7
+        specifier: 'catalog:'
         version: 4.6.7
     devDependencies:
       '@types/node':

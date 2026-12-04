@@ -3,11 +3,13 @@
   "version": "1.0.0",
   "type": "module",
   "exports": {
+    "./contracts": "./src/contracts/index.ts",
     "./types": "./src/types/index.ts",
     "./utils": "./src/utils/index.ts"
   },
   "dependencies": {
-    "@scribbl/db": "workspace:*"
+    "@scribbl/db": "workspace:*",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",

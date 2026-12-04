@@ -9,7 +9,8 @@ catalog:
   better-auth: 1.7.x
   react: 19.x
   react-dom: 19.x
-  typescript: ~7.0.2
+  typescript: 7.0.x
+  zod: 4.x
 minimumReleaseAgeExclude:
   - nitro@3.0.261102-rc
 permissions:
