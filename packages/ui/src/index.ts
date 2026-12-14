@@ -9,4 +9,6 @@ export { Icon } from "./components/atoms/icon/icon";
 export { LogoMark } from "./components/atoms/logo/logo-mark";
 export { NavItem } from "./components/atoms/nav/nav-item";
 export { NavItemTokens } from "./components/atoms/nav/nav-item.tokens";
+export { toastManager } from "./components/atoms/toast/toast-manager";
 export { Heading } from "./components/atoms/typography/heading";
+export { ToastProvider } from "./components/organisms/toast/toast-provider";

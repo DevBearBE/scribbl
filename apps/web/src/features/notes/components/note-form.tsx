@@ -1,4 +1,4 @@
-import { Button, Form, Input, Textarea } from "@scribbl/ui";
+import { Button, Form, Input, Textarea, toastManager } from "@scribbl/ui";
 import { useNavigate } from "@tanstack/react-router";
 import { useCreateNote } from "../api/mutations";
 
@@ -9,7 +9,7 @@ type NoteFormValues = {
 
 export const NoteForm = () => {
   const navigate = useNavigate();
-  const { mutate, isPending, error } = useCreateNote();
+  const { mutate, isPending } = useCreateNote();
 
   const onSubmit = ({ topic, content }: NoteFormValues) =>
     mutate(
@@ -19,7 +19,17 @@ export const NoteForm = () => {
         tags: [],
       },
       {
-        onSuccess: () => navigate({ to: "/notes" }),
+        onSuccess: () => {
+          toastManager.add({ title: "Note saved", type: "success" });
+          navigate({ to: "/notes" });
+        },
+        onError: (error) => {
+          toastManager.add({
+            title: "Note could not be saved",
+            description: error.message,
+            type: "error",
+          });
+        },
       },
     );
   return (
@@ -29,7 +39,6 @@ export const NoteForm = () => {
     >
       <Input name="topic" label="Topic" required />
       <Textarea name="content" label="Content" rows={8} />
-      {error && <p role="alert">{error.message}</p>}
       <Button className="w-fit mx-auto" type="submit" disabled={isPending}>
         Save
       </Button>
