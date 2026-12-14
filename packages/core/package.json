@@ -13,6 +13,7 @@
   },
   "devDependencies": {
     "@types/node": "catalog:",
+    "type-fest": "^6.0.3",
     "typescript": "catalog:"
   }
 }

@@ -3,6 +3,8 @@ export { Button } from "./components/atoms/button/button";
 export { ButtonTokens } from "./components/atoms/button/button.tokens";
 export { Input } from "./components/atoms/form/input";
 export { PasswordInput } from "./components/atoms/form/password-input";
+export { SearchInput } from "./components/atoms/form/search-input";
+export { Textarea } from "./components/atoms/form/textarea";
 export { Icon } from "./components/atoms/icon/icon";
 export { LogoMark } from "./components/atoms/logo/logo-mark";
 export { NavItem } from "./components/atoms/nav/nav-item";

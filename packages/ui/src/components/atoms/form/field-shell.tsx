@@ -4,7 +4,7 @@ import { field } from "./field.styles";
 
 export type FieldShellProps = PropsWithChildren<{
   name: string;
-  label: string;
+  label?: string;
   required?: boolean;
 }>;
 
@@ -18,10 +18,12 @@ export const FieldShell = ({
 
   return (
     <Field.Root name={name} className={styles.root()}>
-      <Field.Label className={styles.label()}>
-        {label}
-        {required && <span>*</span>}
-      </Field.Label>
+      {label && (
+        <Field.Label className={styles.label()}>
+          {label}
+          {required && <span>*</span>}
+        </Field.Label>
+      )}
       {children}
       <Field.Error className={styles.error()} />
     </Field.Root>

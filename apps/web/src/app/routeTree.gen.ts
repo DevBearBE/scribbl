@@ -12,8 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteRouteImport } from './routes/_app/route'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppNotesRouteRouteImport } from './routes/_app/notes/route'
 import { Route as AppFavouritesIndexRouteImport } from './routes/_app/favourites/index'
 import { Route as AppNotesIndexRouteImport } from './routes/_app/notes/index'
+import { Route as AppNotesNoteIdRouteImport } from './routes/_app/notes/$noteId'
+import { Route as AppNotesNewRouteImport } from './routes/_app/notes/new'
 import { Route as AppTrashIndexRouteImport } from './routes/_app/trash/index'
 
 const AppRouteRoute = AppRouteRouteImport.update({
@@ -30,15 +33,30 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppNotesRouteRoute = AppNotesRouteRouteImport.update({
+  id: '/notes',
+  path: '/notes',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 const AppFavouritesIndexRoute = AppFavouritesIndexRouteImport.update({
   id: '/favourites/',
   path: '/favourites/',
   getParentRoute: () => AppRouteRoute,
 } as any)
 const AppNotesIndexRoute = AppNotesIndexRouteImport.update({
-  id: '/notes/',
-  path: '/notes/',
-  getParentRoute: () => AppRouteRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppNotesRouteRoute,
+} as any)
+const AppNotesNoteIdRoute = AppNotesNoteIdRouteImport.update({
+  id: '/$noteId',
+  path: '/$noteId',
+  getParentRoute: () => AppNotesRouteRoute,
+} as any)
+const AppNotesNewRoute = AppNotesNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AppNotesRouteRoute,
 } as any)
 const AppTrashIndexRoute = AppTrashIndexRouteImport.update({
   id: '/trash/',
@@ -49,6 +67,9 @@ const AppTrashIndexRoute = AppTrashIndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/login': typeof LoginRoute
+  '/notes': typeof AppNotesRouteRouteWithChildren
+  '/notes/$noteId': typeof AppNotesNoteIdRoute
+  '/notes/new': typeof AppNotesNewRoute
   '/favourites/': typeof AppFavouritesIndexRoute
   '/notes/': typeof AppNotesIndexRoute
   '/trash/': typeof AppTrashIndexRoute
@@ -56,6 +77,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/': typeof AppIndexRoute
+  '/notes/$noteId': typeof AppNotesNoteIdRoute
+  '/notes/new': typeof AppNotesNewRoute
   '/favourites': typeof AppFavouritesIndexRoute
   '/notes': typeof AppNotesIndexRoute
   '/trash': typeof AppTrashIndexRoute
@@ -64,21 +87,42 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteRouteWithChildren
   '/login': typeof LoginRoute
+  '/_app/notes': typeof AppNotesRouteRouteWithChildren
   '/_app/': typeof AppIndexRoute
+  '/_app/notes/$noteId': typeof AppNotesNoteIdRoute
+  '/_app/notes/new': typeof AppNotesNewRoute
   '/_app/favourites/': typeof AppFavouritesIndexRoute
   '/_app/notes/': typeof AppNotesIndexRoute
   '/_app/trash/': typeof AppTrashIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/favourites/' | '/notes/' | '/trash/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/notes'
+    | '/notes/$noteId'
+    | '/notes/new'
+    | '/favourites/'
+    | '/notes/'
+    | '/trash/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/login' | '/' | '/favourites' | '/notes' | '/trash'
+  to:
+    | '/login'
+    | '/'
+    | '/notes/$noteId'
+    | '/notes/new'
+    | '/favourites'
+    | '/notes'
+    | '/trash'
   id:
     | '__root__'
     | '/_app'
     | '/login'
+    | '/_app/notes'
     | '/_app/'
+    | '/_app/notes/$noteId'
+    | '/_app/notes/new'
     | '/_app/favourites/'
     | '/_app/notes/'
     | '/_app/trash/'
@@ -112,6 +156,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/_app/notes': {
+      id: '/_app/notes'
+      path: '/notes'
+      fullPath: '/notes'
+      preLoaderRoute: typeof AppNotesRouteRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
     '/_app/favourites/': {
       id: '/_app/favourites/'
       path: '/favourites'
@@ -121,10 +172,24 @@ declare module '@tanstack/react-router' {
     }
     '/_app/notes/': {
       id: '/_app/notes/'
-      path: '/notes'
+      path: '/'
       fullPath: '/notes/'
       preLoaderRoute: typeof AppNotesIndexRouteImport
-      parentRoute: typeof AppRouteRoute
+      parentRoute: typeof AppNotesRouteRoute
+    }
+    '/_app/notes/$noteId': {
+      id: '/_app/notes/$noteId'
+      path: '/$noteId'
+      fullPath: '/notes/$noteId'
+      preLoaderRoute: typeof AppNotesNoteIdRouteImport
+      parentRoute: typeof AppNotesRouteRoute
+    }
+    '/_app/notes/new': {
+      id: '/_app/notes/new'
+      path: '/new'
+      fullPath: '/notes/new'
+      preLoaderRoute: typeof AppNotesNewRouteImport
+      parentRoute: typeof AppNotesRouteRoute
     }
     '/_app/trash/': {
       id: '/_app/trash/'
@@ -136,17 +201,33 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AppNotesRouteRouteChildren {
+  AppNotesNoteIdRoute: typeof AppNotesNoteIdRoute
+  AppNotesNewRoute: typeof AppNotesNewRoute
+  AppNotesIndexRoute: typeof AppNotesIndexRoute
+}
+
+const AppNotesRouteRouteChildren: AppNotesRouteRouteChildren = {
+  AppNotesNoteIdRoute: AppNotesNoteIdRoute,
+  AppNotesNewRoute: AppNotesNewRoute,
+  AppNotesIndexRoute: AppNotesIndexRoute,
+}
+
+const AppNotesRouteRouteWithChildren = AppNotesRouteRoute._addFileChildren(
+  AppNotesRouteRouteChildren,
+)
+
 interface AppRouteRouteChildren {
+  AppNotesRouteRoute: typeof AppNotesRouteRouteWithChildren
   AppIndexRoute: typeof AppIndexRoute
   AppFavouritesIndexRoute: typeof AppFavouritesIndexRoute
-  AppNotesIndexRoute: typeof AppNotesIndexRoute
   AppTrashIndexRoute: typeof AppTrashIndexRoute
 }
 
 const AppRouteRouteChildren: AppRouteRouteChildren = {
+  AppNotesRouteRoute: AppNotesRouteRouteWithChildren,
   AppIndexRoute: AppIndexRoute,
   AppFavouritesIndexRoute: AppFavouritesIndexRoute,
-  AppNotesIndexRoute: AppNotesIndexRoute,
   AppTrashIndexRoute: AppTrashIndexRoute,
 }
 
